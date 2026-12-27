@@ -31,8 +31,6 @@ Route::apiResource('ageGroups', AgeGroupController::class);
 
 Route::apiResource('members', DanceGroupMemberController::class);
 
-Route::apiResource('admissions', AdmissionController::class);
-
 Route::apiResource('events', EventController::class);
 
 
@@ -49,6 +47,11 @@ Route::get('/events', [EventController::class, 'index']);
 Route::get('/event/{event}', [EventController::class, 'show']);
 Route::get('/dance-group-info/{danceGroup}', [DanceGroupController::class, 'show']);
 Route::get('/admission-age-groups', [AgeGroupController::class, 'getAdmissonAgeGroups']);
+Route::get('/admissions/filter', [AdmissionController::class,'filterAdmissions']);
+Route::get('/admissions/required-levels', [AdmissionController::class, 'showRequiredLevels']);
+
+
+Route::apiResource('admissions', AdmissionController::class);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     

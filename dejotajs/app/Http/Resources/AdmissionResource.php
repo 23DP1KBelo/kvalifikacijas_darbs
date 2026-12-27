@@ -18,6 +18,8 @@ class AdmissionResource extends JsonResource
             "name" => $this->name,
             "start_date" => $this->start_date,
             "end_date" => $this->end_date,
+            "required_level" => $this->required_level,
+            "description" => $this->description,
             
             "age_group" => [
                 "id" => $this->ageGroup->id,

@@ -50,10 +50,25 @@
               rounded="xl"
               max-width="180"
             />
+
+            <v-select
+              v-model="selectedRequiredLevel"
+              :items="availableRequiredLevels"
+              item-title="title"
+              item-value="value"
+              label="Zināšanas"
+              placeholder="Visi"
+              clearable
+              variant="outlined"
+              density="compact"
+              hide-details
+              rounded="xl"
+              max-width="180"
+            />
           </div>
           <div class="overflow-y-auto mt-3">
             <v-card
-              v-for="admission in filteredAdmissions"
+              v-for="admission in admissions"
               :key="admission.id"
               class=" elevation-2 mb-5 pa-4 pa-md-6 mx-auto d-flex flex-column"
               width="700"
@@ -113,7 +128,7 @@
                   variant="outlined"
                   size="small"
                 >
-                  Iesācēji
+                  {{ translateRequiredLevel(admission.required_level) }}
                 </v-chip>
                 <v-chip
                 v-if="admission"
@@ -133,12 +148,14 @@
                 />
               </div>
             </v-card>
-            <div
-              v-if="filteredAdmissions.length === 0"
-              class="text-center pa-6"
+            <v-alert
+              v-if="admissions.length === 0"
+              type="info"
+              variant="tonal"
+              class="text-para"
             >
-              Pašlaik nav pieejamu uzņemšanu pēc šadiem kritērijiem.
-            </div>
+              Pašlaik nav pieejamu uzņemšanu pēc šādiem kritērijiem.
+            </v-alert>
           </div>
         </v-col>
       <!-- APSKATI -->
@@ -184,14 +201,16 @@ import axios from 'axios'
 
 export default {
   data() {
-    return {
-      ageGroups: [],
-      posts:[],
-      selectedCity: null,
-      selectedGenre: null
-    }
-  },
+  return {
+    ageGroups: [],
+    admissions: [],
+    posts: [],
 
+    selectedCity: null,
+    selectedGenre: null,
+    selectedRequiredLevel: null
+  }
+},
   computed: {
     allAdmissions() {
       return this.ageGroups.flatMap(ageGroup =>
@@ -201,7 +220,8 @@ export default {
           groupName:
             ageGroup.dance_group?.name || 'Nezināms kolektīvs',
           ageGroupName: ageGroup.name,
-          ageGroup: ageGroup.age_group
+          ageGroup: ageGroup.age_group,
+          required_level: admission.required_level || 'Nezināms līmenis'
         }))
       )
     },
@@ -229,20 +249,33 @@ export default {
         value: genre
       }))
     },
-    filteredAdmissions() {
-      return this.allAdmissions.filter(admission => {
-        const matchesCity =
-          !this.selectedCity ||
-          admission.dance_group?.city === this.selectedCity
-        const matchesGenre =
-          !this.selectedGenre ||
-          admission.dance_group?.genre === this.selectedGenre
-        return matchesCity && matchesGenre
-      })
+    availableRequiredLevels() {
+      const requiredLevels = [
+        ...new Set(
+          this.allAdmissions
+            .map(admission => admission.required_level)
+            .filter(Boolean)
+        )
+      ]
+      return requiredLevels.map(level => ({
+        title: this.translateRequiredLevel(level),
+        value: level
+      }))
+    },
+  },
+  watch: {
+    selectedCity() {
+      this.fetchAdmissions()
     },
 
-  },
+    selectedGenre() {
+      this.fetchAdmissions()
+    },
 
+    selectedRequiredLevel() {
+      this.fetchAdmissions()
+    }
+  },
   methods: {
     translateGenre(genre) {
       const genres = [
@@ -256,6 +289,16 @@ export default {
 
       return genres.find(g => g.value === genre)?.title || "Nezināms žanrs"
     },
+    translateRequiredLevel(level) {
+      const requiredLevels = [
+        { title: "Iesācēji", value: "beginner" },
+        { title: "Ir zināšanas", value: "advanced" },
+        { title: "Profesionāļi", value: "profesional" },
+        { title: "Visi", value: "any" }
+      ]
+
+      return requiredLevels.find(l => l.value === level)?.title || "Nezināms līmenis"
+    },
     async fetchAgeGroups() {
       try {
         const res = await axios.get('/api/admission-age-groups')
@@ -267,6 +310,24 @@ export default {
         this.ageGroups = []
       }
     },
+
+    async fetchAdmissions() {
+  try {
+    const res = await axios.get('/api/admissions/filter', {
+      params: {
+        city: this.selectedCity,
+        genre: this.selectedGenre,
+        required_level: this.selectedRequiredLevel
+      }
+    })
+
+    this.admissions = res.data.data || []
+
+  } catch (err) {
+    console.error('Kļūda filtrējot uzņemšanas:', err)
+    this.admissions = []
+  }
+},
 
     async fetchPosts() {
       try {
@@ -292,10 +353,10 @@ export default {
       this.$router.push(`/admissions/${admission.id}`)
     }
   },
-
   mounted() {
     this.fetchAgeGroups()
     this.fetchPosts()
+    this.fetchAdmissions()
   }
 }
 </script>

@@ -11,7 +11,7 @@ class Admission extends Model
 
     protected $fillable = [
         'name',
-        'descripition',
+        'description',
         'start_date',
         'end_date',
         'required_level',

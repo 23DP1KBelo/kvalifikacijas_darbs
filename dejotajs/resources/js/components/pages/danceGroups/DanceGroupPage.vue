@@ -8,18 +8,6 @@
         style="height: 100%;"
       >
       <v-container>
-        <div class="d-flex flex-row justify-center">
-        <h2 class="text-center text-accents mb-7">
-          {{ group.name }}
-        </h2>
-        <v-btn
-          variant="text"
-          class="mt-5 ml-2"
-          @click="openEditDialog()"
-        >
-          <v-icon>mdi-pencil-outline</v-icon>
-        </v-btn>
-      </div>
       <v-img
         :src="group.picture_url"
         width="100%"
@@ -27,6 +15,19 @@
         cover
         alt="Kolektīva attēls"
       />
+      <div class="d-flex flex-row justify-center">
+        <h2 class="text-center text-accents mb-7">
+          {{ group.name }}
+        </h2>
+        <v-btn
+          v-if="isLeader"
+          variant="text"
+          class="mt-5 ml-2"
+          @click="openEditDialog()"
+        >
+          <v-icon>mdi-pencil-outline</v-icon>
+        </v-btn>
+      </div>
       <!-- Vieta, dalībnieki, žanrs -->
       <div class="d-flex flex-column flex-md-row justify-space-between mt-7 ga-4">
         <div class="mb-3 d-flex flex-row">
@@ -42,6 +43,7 @@
           <v-btn 
             v-if="isLeader"
             @click="this.$router.push(`/members/${this.group.id}`)"
+            block
           >
             <v-icon>
               mdi-account-group-outline
@@ -57,13 +59,14 @@
               class="ml-3"
             />
           </v-btn>
-          <div v-else>
+          <div v-else class="d-flex align-center">
             <v-icon>
               mdi-account-group-outline
             </v-icon>
-            <p class="text-small ml-3">
+
+            <span class="text-small ml-3">
               Dalībnieki: {{ group?.dancers?.length || 0 }}
-            </p>
+            </span>
           </div>
         </div>
         <div class="d-flex flex-row">
@@ -86,7 +89,7 @@
             <v-icon>
               {{ showMore ? 'mdi-chevron-down' : 'mdi-chevron-right' }}
             </v-icon>
-              <h3 class="text-small text-none">
+              <h3 class="text text-none">
                 Par kolektīvu
               </h3>
           </v-btn>

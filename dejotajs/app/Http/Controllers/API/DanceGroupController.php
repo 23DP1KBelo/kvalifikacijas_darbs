@@ -283,6 +283,7 @@ class DanceGroupController extends Controller
 
     public function leaderGroups(){
 
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         $groups = $user->danceGroupMembers()

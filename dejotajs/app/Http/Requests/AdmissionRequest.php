@@ -25,7 +25,9 @@ class AdmissionRequest extends FormRequest
             'name' => 'required|max:255',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after:start_date',
-            'age_group_id' => 'required|integer|exists:age_groups,id'
+            'age_group_id' => 'required|integer|exists:age_groups,id',
+            'required_level' => 'required|string|max:255',
+            'description' => 'nullable|string|max:255'
             
         ];
     }

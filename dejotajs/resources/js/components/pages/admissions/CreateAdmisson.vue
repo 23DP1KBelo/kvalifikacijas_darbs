@@ -23,7 +23,16 @@
                         :rules="nameRules"
                     ></v-text-field>
                     </v-col>
-
+                    <!-- Apraksts -->
+                    <v-col cols="12" md="12">
+                    <v-textarea
+                        v-model="description"
+                        label="Apraksts"
+                        variant="outlined"
+                        density="comfortable"
+                        rows="3"
+                    ></v-textarea>
+                    </v-col>
                     <!-- Sākuma datums -->
                     <v-col cols="12" md="6">
                     <v-menu
@@ -74,7 +83,20 @@
                         ></v-date-picker>
                     </v-menu>
                     </v-col>
-
+                    <!-- Līmenis -->
+                    <v-col cols="12" md="12">
+                    <v-select
+                        v-model="selectedLevel"
+                        :items="requiredLevels"
+                        item-title="name"
+                        item-value="value"
+                        label="Izvēlies zināšanu līmeni"
+                        variant="outlined"
+                        density="comfortable"
+                        clearable
+                        prepend-icon="mdi-lightbulb-outline"
+                    />
+                    </v-col>
                     <!-- Vecuma grupas -->
                     <v-col cols="12" md="12">
                     <v-select
@@ -131,10 +153,13 @@ export default {
             error: '',
             startDate: null,
             endDate: null,
+            description: '',
             menuStart: false,
             menuEnd: false,
+            selectedLevel: null,
             selectedAgeGroup: null,
             ageGroups: [],
+            requiredLevels: [],
             nameRules: [
                 v => !!v || 'Kolektīva nosaukums ir obligāts lauks'
             ],
@@ -155,7 +180,9 @@ export default {
             }
         }
     },
-
+    async mounted() {
+        await this.getRequiredLevel()
+    },
     methods: {
         formatDate(date) {
             if (!date) return null
@@ -172,6 +199,35 @@ export default {
             const year = d.getFullYear()
 
             return `${year}-${month}-${day}`
+        },
+
+        translateRequiredLevel(level) {
+            const requiredLevels = [
+                { title: "Iesācēji", value: "beginner" },
+                { title: "Ir zināšanas", value: "advanced" },
+                { title: "Profesionāļi", value: "profesional" },
+                { title: "Visi", value: "any" }
+            ]
+
+            return requiredLevels.find(l => l.value === level)?.title || "Nezināms līmenis"
+        },
+
+       async getRequiredLevel() {
+            try {
+                const res = await axios.get(
+                    '/api/admissions/required-levels',
+                    { withCredentials: true }
+                )
+
+                this.requiredLevels = res.data.map(level => ({
+                    name: this.translateRequiredLevel(level),
+                    value: level
+                }))
+
+            } catch (err) {
+                console.error(err.response?.data || err)
+                this.error = 'Neizdevās ielādēt zināšanu līmeņus'
+            }
         },
 
         async submitForm() {
@@ -193,7 +249,9 @@ export default {
                 name: this.name,
                 start_date: this.formatDate(this.startDate),
                 end_date: this.formatDate(this.endDate),
+                description: this.description,
                 age_group_id: Number(this.selectedAgeGroup),
+                required_level: this.selectedLevel,
                 dance_group_id: this.group.id
             }
 
@@ -206,8 +264,9 @@ export default {
                 this.name = ''
                 this.startDate = null
                 this.endDate = null
+                this.description = ''
                 this.selectedAgeGroup = null
-
+                this.selectedLevel = null
             } catch (err) {
                 console.log(err.response?.data)
 
