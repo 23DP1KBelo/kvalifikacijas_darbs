@@ -4,17 +4,17 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Http\Requests\AppUserRequest;
-use App\Models\AppUser;
+use App\Http\Requests\UserRequest;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
 class RegistrationController extends Controller
 {
-    public function register(AppUserRequest $request)
+    public function register(UserRequest $request)
     {
         $validated = $request->validated();
 
-        $user = AppUser::create([
+        $user = User::create([
             'name' => $validated['name'],
             'surname' => $validated['surname'],
             'email' => $validated['email'],

@@ -19,8 +19,8 @@ class EventResource extends JsonResource
             "name" => $this->name,
             "description" => $this->description,
             "location" => $this->location,
-            "date_start" => $this->date_start,
-            "date_end" => $this->date_end,
+            "start_date" => $this->start_date,
+            "end_date" => $this->end_date,
             "created_at" => $this->created_at,
             "dance_group_member" => [
                 "id" => $this->member?->id,

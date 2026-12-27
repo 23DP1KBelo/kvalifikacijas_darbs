@@ -22,7 +22,7 @@ class PostShowResource extends JsonResource
             
             'dance_group_member' => [
                 'user' => [
-                    'name' => $this->danceGroupMember->appUser?->name,
+                    'name' => $this->danceGroupMember->user?->name,
                 ],
                 'dance_group' => [
                     'name' => $this->danceGroupMember->danceGroup?->name,

@@ -14,8 +14,7 @@ class Login extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            
-            /** @var \App\Models\AppUser $user */
+      
             $user = Auth::user();
 
             return response()->json([

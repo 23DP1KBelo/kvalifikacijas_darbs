@@ -53,11 +53,11 @@
                 </v-icon>
 
                 <p class="text-para ml-3">
-                  {{ formatDate(event.date_start) }}
-                  plkst. {{ formatTime(event.date_start) }}
+                  {{ formatDate(event.start_date) }}
+                  plkst. {{ formatTime(event.start_date) }}
                   -
-                  {{ formatDate(event.date_end) }}
-                  plkst. {{ formatTime(event.date_end) }}
+                  {{ formatDate(event.end_date) }}
+                  plkst. {{ formatTime(event.end_date) }}
                 </p>
               </div>
 
@@ -250,7 +250,7 @@
           />
 
           <v-text-field
-            v-model="editFormData.date_start"
+            v-model="editFormData.start_date"
             label="Sākuma datums un laiks"
             type="datetime-local"
             variant="outlined"
@@ -261,7 +261,7 @@
           />
 
           <v-text-field
-            v-model="editFormData.date_end"
+            v-model="editFormData.end_date"
             label="Beigu datums un laiks"
             type="datetime-local"
             variant="outlined"
@@ -402,8 +402,8 @@ export default {
         name: '',
         location: '',
         description: '',
-        date_start: '',
-        date_end: '',
+        start_date: '',
+        end_date: '',
       },
 
       // Dzēšana
@@ -572,8 +572,8 @@ export default {
         name: event.name || '',
         location: event.location || '',
         description: event.description || '',
-        date_start: this.toDateTimeLocal(event.date_start),
-        date_end: this.toDateTimeLocal(event.date_end),
+        start_date: this.toDateTimeLocal(event.start_date),
+        end_date: this.toDateTimeLocal(event.end_date),
       }
 
       this.editDialog = true
@@ -608,8 +608,8 @@ export default {
         return
       }
 
-      const start = new Date(this.editFormData.date_start)
-      const end = new Date(this.editFormData.date_end)
+      const start = new Date(this.editFormData.start_date)
+      const end = new Date(this.editFormData.end_date)
 
       if (
         Number.isNaN(start.getTime()) ||
@@ -630,10 +630,10 @@ export default {
           name: this.editFormData.name.trim(),
           location: this.editFormData.location.trim(),
           description: this.editFormData.description || '',
-          date_start:
-            `${this.editFormData.date_start.replace('T', ' ')}:00`,
-          date_end:
-            `${this.editFormData.date_end.replace('T', ' ')}:00`,
+          start_date:
+            `${this.editFormData.start_date.replace('T', ' ')}:00`,
+          end_date:
+            `${this.editFormData.end_date.replace('T', ' ')}:00`,
         }
 
         const response = await axios.put(

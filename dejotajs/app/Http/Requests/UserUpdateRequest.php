@@ -6,7 +6,7 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class AppUserUpdateRequest extends FormRequest
+class UserUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -27,11 +27,7 @@ class AppUserUpdateRequest extends FormRequest
         return [
             'name' => 'required|max:50',
             'surname' => 'required|max:50',
-            'email' => [
-                'required',
-                'email',
-                Rule::unique('app_users', 'email')->ignore($user->id),
-            ],
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'phone_number' => 'required|min:8|max:12',
         ];
     }

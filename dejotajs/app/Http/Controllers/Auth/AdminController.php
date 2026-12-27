@@ -8,8 +8,8 @@ use App\Models\DanceGroup;
 use App\Http\Resources\DanceGroupResource;
 use App\Models\DanceGroupMember;
 use App\Http\Resources\AdminDanceGroupResource;
-use App\models\AppUser;
-use App\http\Resources\AppUserResource;
+use App\models\User;
+use App\http\Resources\UserResource;
 use App\Models\Post;
 use App\Models\Event;
 use App\Http\Resources\PostResource;
@@ -63,7 +63,7 @@ class AdminController extends Controller
     {
         $group->load([
             'members' => function ($query) {
-                $query->with('appUser');
+                $query->with('user');
             },
         ]);
 
@@ -74,7 +74,7 @@ class AdminController extends Controller
     {
         $search = trim($request->query('q', ''));
 
-        $users = AppUser::query()
+        $users = User::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
@@ -84,7 +84,7 @@ class AdminController extends Controller
             })
             ->paginate(10);
 
-        return AppUserResource::collection($users);
+        return UserResource::collection($users);
     }
 
     public function DanceGroupSearch(Request $request)
@@ -98,7 +98,7 @@ class AdminController extends Controller
                         ->orWhereHas('members', function ($memberQuery) use ($queryText) {
                             $memberQuery->where('role', 'leader')
                                 ->where('status', 'approved')
-                                ->whereHas('appUser', function ($userQuery) use ($queryText) {
+                                ->whereHas('user', function ($userQuery) use ($queryText) {
                                     $userQuery->where('name', 'like', '%' . $queryText . '%')
                                         ->orWhere('surname', 'like', '%' . $queryText . '%');
                                 });
@@ -110,7 +110,7 @@ class AdminController extends Controller
                 'members' => fn($q) => $q
                     ->where('status', 'approved')
                     ->where('role', 'leader')
-                    ->with('appUser'),
+                    ->with('user'),
             ])
             ->paginate((int) $request->input('per_page', 10));
 
@@ -124,7 +124,7 @@ class AdminController extends Controller
 
         $posts = Post::query()
             ->with([
-                'danceGroupMember.appUser',
+                'danceGroupMember.user',
                 'danceGroupMember.danceGroup',
             ])
             ->when($search !== '', function ($query) use ($search) {

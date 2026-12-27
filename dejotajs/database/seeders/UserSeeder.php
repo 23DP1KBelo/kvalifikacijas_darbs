@@ -4,7 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\AppUser;
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Faker\Factory as Faker; 
 
@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
         $password = Hash::make('12345678');
         $faker = Faker::create('lv_LV');
 
-        AppUser::create([
+        User::create([
             'name' => 'Admin',
             'surname' => '1',
             'email' => 'admin@dejotajs.com',

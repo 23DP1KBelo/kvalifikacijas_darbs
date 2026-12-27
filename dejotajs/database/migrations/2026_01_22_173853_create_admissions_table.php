@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('description');
             $table->date('start_date');
             $table->date('end_date');
-            $table->enum('categories',['new', 'returning', 'both']);
+            $table->enum('required_level', ['beginner', 'advanced', 'profesional', 'any']);
             $table->foreignId('age_group_id')->references('id')->on('age_groups');
             $table->timestamps();
             $table->softDeletes();

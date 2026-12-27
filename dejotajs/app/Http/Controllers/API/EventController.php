@@ -91,8 +91,8 @@ class EventController extends Controller
             'name' => $request->name,
             'location' => $request->location,
             'description' => $request->description,
-            'date_start' => $request->date_start,
-            'date_end' => $request->date_end,
+            'start_date' => $request->start_date,
+            'end_date' => $request->end_date,
         ]);
 
         return new EventResource($event);

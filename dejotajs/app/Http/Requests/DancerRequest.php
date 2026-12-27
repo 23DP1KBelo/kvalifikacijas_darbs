@@ -23,7 +23,7 @@ class DancerRequest extends FormRequest
     {
         return [
             'role' => 'required',
-            'user_id' => 'required|integer|exists:app_users,id',
+            'user_id' => 'required|integer|exists:users,id',
             'dance_group_id' => 'required|integer|exists:dance_groups,id',
         ];
     }

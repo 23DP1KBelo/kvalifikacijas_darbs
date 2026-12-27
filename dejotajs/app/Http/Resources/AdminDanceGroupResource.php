@@ -15,7 +15,7 @@ class AdminDanceGroupResource extends JsonResource
      public function toArray(Request $request): array
     {
         $members = $this->whenLoaded('members', function () {
-            return $this->members->load('appUser'); // ielādē saistīto lietotāju
+            return $this->members->load('user'); // ielādē saistīto lietotāju
         });
 
         return [

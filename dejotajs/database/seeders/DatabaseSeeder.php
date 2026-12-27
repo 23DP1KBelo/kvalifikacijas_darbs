@@ -6,7 +6,7 @@ use App\Models\AgeGroup;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Database\Seeders\UserSeeder;
-use App\Models\AppUser;
+use App\Models\User;
 use App\Models\DanceGroup;
 use App\Models\DanceGroupMember;
 use Database\Seeders\DanceGroupMemberSeeder;
@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call(UserSeeder::class);
-        AppUser::factory()->count(100)->create();
+        User::factory()->count(100)->create();
         $this->call(DanceGroupSeeder::class);
         AgeGroup::factory()->count(70)->create();
         $this->call(AdmissionSeeder::class);

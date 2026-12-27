@@ -58,7 +58,7 @@
                 class="border-b hover-effect"
               >
                   <v-list-item-title class="text-h6 text-wrap text-small">
-                    {{ formatDate(event.date_start) }} -
+                    {{ formatDate(event.start_date) }} -
                     {{ event.name || 'Nezināms pasākums' }}
                   </v-list-item-title>
 

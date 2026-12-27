@@ -8,11 +8,11 @@ use App\Models\DanceGroupMember;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\DB;
 
-class AppUser extends Authenticatable
+class User extends Authenticatable
 {
     use SoftDeletes;
     use HasFactory;
-    protected $table = 'app_users';
+    protected $table = 'users';
 
     protected $fillable = [
         'name',
@@ -31,6 +31,11 @@ class AppUser extends Authenticatable
     public function danceGroupMembers()
     {
         return $this->hasMany(DanceGroupMember::class, 'user_id', 'id');
+    }
+
+    public function chatMembers()
+    {
+        return $this->hasMany(ChatMember::class, 'user_id', 'id');
     }
 
     protected static function booted(): void

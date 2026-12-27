@@ -23,7 +23,7 @@
       <v-img
         :src="group.picture_url"
         width="100%"
-        height="230"
+        height="400"
         cover
         alt="Kolektīva attēls"
       />

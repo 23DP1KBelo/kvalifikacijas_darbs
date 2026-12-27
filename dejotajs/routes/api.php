@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\API\AdmissionController;
 use App\Http\Controllers\API\AgeGroupController;
-use App\Http\Controllers\API\AppUserController;
+use App\Http\Controllers\API\UserController;
 use App\Http\Controllers\API\DanceGroupController;
 use App\Http\Controllers\API\DanceGroupMemberController;
 use App\Http\Controllers\API\EventController;
@@ -23,7 +23,7 @@ Route::get('/posts/filter/public', [PostController::class, 'getPublic']);
 
 Route::get('/posts/filter/private', [PostController::class, 'getPrivate']);
 
-Route::apiResource('users', AppUserController::class);
+Route::apiResource('users', UserController::class);
 
 Route::apiResource('danceGroups', DanceGroupController::class);
 
@@ -51,7 +51,7 @@ Route::get('/dance-group-info/{danceGroup}', [DanceGroupController::class, 'show
 Route::get('/admission-age-groups', [AgeGroupController::class, 'getAdmissonAgeGroups']);
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    /** @var \App\Models\AppUser $user */
+    
     $user = $request->user();
 
     return response()->json([
@@ -72,9 +72,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/members/join', [DanceGroupMemberController::class, 'store']);
 
     Route::get('/profile', [ProfileController::class, 'index']);
-    Route::put('/profile', [AppUserController::class, 'update']);
-    Route::put('/profile/password', [AppUserController::class, 'updatePassword']);
-    Route::delete('/profile/delete/{user}', [AppUserController::class, 'destroy']);
+    Route::put('/profile', [UserController::class, 'update']);
+    Route::put('/profile/password', [UserController::class, 'updatePassword']);
+    Route::delete('/profile/delete/{user}', [UserController::class, 'destroy']);
 
     Route::get('/my-posts/{danceGroupId}', [PostController::class, 'myGroupPosts']);
     Route::get('/groupListApproved', [DanceGroupController::class, 'groupListApprovedMember']);
@@ -119,7 +119,7 @@ Route::middleware(['auth:sanctum', 'leader'])->group(function () {
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
-    Route::get('/admin/users', [AppUserController::class, 'index']);
+    Route::get('/admin/users', [UserController::class, 'index']);
 
     Route::get('/admin/danceGroups', [AdminController::class, 'showDanceGroups']);
     Route::post('/admin/danceGroups/approval', [AdminController::class, 'approveDanceGroup']);
@@ -128,7 +128,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
     Route::delete('/posts/admin/{id}', [PostController::class, 'destroy']);
     Route::delete('/event/admin/{event}', [EventController::class, 'destroy']);
-    Route::delete('/admin/user/{user}', [AppUserController::class, 'destroy']);
+    Route::delete('/admin/user/{user}', [UserController::class, 'destroy']);
 
     Route::get('/admin/stats', [DanceGroupController::class, 'index']);
     Route::get('/admin/stats-dancers', [DanceGroupController::class, 'getAllGroups']);

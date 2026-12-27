@@ -18,7 +18,7 @@ class DanceGroupMemberController extends Controller
     public function index()
     {
         $members = DanceGroupMember::all();
-        $members->load('ageGroup', 'appUser', 'danceGroup');
+        $members->load('ageGroup', 'user', 'danceGroup');
 
         return DanceGroupMemberResource::collection($members);
     }
@@ -63,7 +63,7 @@ class DanceGroupMemberController extends Controller
      */
     public function show(DanceGroupMember $member)
     {
-        $member->load('ageGroups', 'appUsers', 'danceGroups');
+        $member->load('ageGroups', 'users', 'danceGroups');
         return new DanceGroupMemberResource($member);
     }
 
@@ -153,17 +153,13 @@ class DanceGroupMemberController extends Controller
         $members = $group->members()
             ->where('status', 'approved')
             ->when($queryText, function ($query) use ($queryText) {
-                $query->whereHas('appUser', function ($userQuery) use ($queryText) {
+                $query->whereHas('user', function ($userQuery) use ($queryText) {
                     $userQuery
                         ->where('name', 'like', $queryText . '%')
                         ->orWhere('surname', 'like', $queryText . '%');
                 });
             })
-            ->with([
-                'appUser',
-                'danceGroup',
-                'ageGroup'
-            ])
+            ->with(['user', 'danceGroup', 'ageGroup'])
             ->get();
 
         return DanceGroupMemberResource::collection($members);

@@ -36,7 +36,10 @@ class AdmissionSeeder extends Seeder
                 'name' => $names[array_rand($names)],
                 'start_date' => $start,
                 'end_date' => $end,
+                'description' => 'Uzņemšana notiks no ' . $start->format('Y-m-d') . ' līdz ' . $end->format('Y-m-d') . '.',
+                'required_level' => ['beginner', 'advanced', 'profesional', 'any'][array_rand(['beginner', 'advanced', 'profesional', 'any'])],
                 'age_group_id' => $ageGroup->id,
+                
             ]);
         }  
     }

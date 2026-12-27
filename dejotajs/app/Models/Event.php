@@ -15,8 +15,8 @@ class Event extends Model
         'name',
         'description',
         'location',
-        'date_start',
-        'date_end',
+        'start_date',
+        'end_date',
         'dance_group_member_id',
     ];
 

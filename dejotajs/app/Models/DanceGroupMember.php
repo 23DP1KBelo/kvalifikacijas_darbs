@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\AppUser;
+use App\Models\User;
 use App\Models\DanceGroup;
 use App\Models\AgeGroup;
 use Illuminate\Support\Facades\DB;
@@ -22,8 +22,8 @@ class DanceGroupMember extends Model
         'dance_group_id',
     ];
 
-    public function appUser(){
-        return $this->belongsTo(AppUser::class, 'user_id', 'id');
+    public function user(){
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
     public function ageGroup(){
         return $this->belongsTo(AgeGroup::class, 'age_group_id', 'id');

@@ -194,8 +194,8 @@ export default {
         const payload = {
           name: this.name,
           description: this.description,
-          date_start: this.startDateTime,
-          date_end: this.endDateTime,
+          start_date: this.startDateTime,
+          end_date: this.endDateTime,
           location: this.location,
           dance_group_member_id: this.selectedGroup
         }

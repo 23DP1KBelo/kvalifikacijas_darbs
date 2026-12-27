@@ -24,7 +24,7 @@ class PostResource extends JsonResource
             'dance_group_member' => [
                 'dance_group_member_id' => $this->dance_group_member_id,
                 'user' => [
-                    'name' => $this->danceGroupMember->appUser?->name,
+                    'name' => $this->danceGroupMember->user?->name,
                 ],
                 'dance_group' => [
                     'id' => $this->danceGroupMember->danceGroup?->id,

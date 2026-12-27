@@ -106,8 +106,8 @@ class EventSeeder extends Seeder
                     'name' => $eventNames[array_rand($eventNames)],
                     'description' => $eventDescriptions[array_rand($eventDescriptions)],
                     'location' => $cities[array_rand($cities)],
-                    'date_start' => $start,
-                    'date_end' => $end,
+                    'start_date' => $start,
+                    'end_date' => $end,
                     'dance_group_member_id' => $leader->id, 
                 ]);
             }

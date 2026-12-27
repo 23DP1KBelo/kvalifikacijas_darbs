@@ -31,4 +31,8 @@ class DanceGroup extends Model
         return $this->hasMany(DanceGroupMember::class, 'dance_group_id', 'id');
     }
 
+    public function chatGroups() {
+        return $this->hasMany(ChatGroup::class, 'dance_group_id', 'id');
+    }
+
 }

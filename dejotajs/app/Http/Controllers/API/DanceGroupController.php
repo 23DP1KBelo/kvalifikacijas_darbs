@@ -10,6 +10,7 @@ use App\Models\DanceGroup;
 use Illuminate\Support\Facades\Auth;
 use App\Models\DanceGroupMember;
 use App\Http\Requests\DanceGroupUpdateRequest;
+use Illuminate\Support\Facades\Storage;
 
 class DanceGroupController extends Controller
 {
@@ -62,7 +63,7 @@ class DanceGroupController extends Controller
                             $memberQuery
                                 ->where('role', 'leader')
                                 ->where('status', 'approved')
-                                ->whereHas('appUser', function ($userQuery) use ($queryText) {
+                                ->whereHas('user', function ($userQuery) use ($queryText) {
                                     $userQuery
                                         ->where('name', 'like', $queryText . '%')
                                         ->orWhere('surname', 'like', $queryText . '%');
@@ -75,7 +76,7 @@ class DanceGroupController extends Controller
                 'members' => fn ($q) => $q
                     ->where('status', 'approved')
                     ->where('role', 'leader')
-                    ->with('appUser')
+                    ->with('user')
             ])
             ->get();
 
@@ -188,7 +189,7 @@ class DanceGroupController extends Controller
         $danceGroup->load([
             'members' => function ($query) {
                 $query->where('status', 'approved')
-                    ->with('appUser');
+                    ->with('user');
             },
             'ageGroups' => function ($query) {
             $query->with(['admissions' => function ($query) {
@@ -203,20 +204,34 @@ class DanceGroupController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(DanceGroupUpdateRequest $request, DanceGroup $danceGroup)
+    public function update(Request $request, DanceGroup $danceGroup)
     {
-        $validated = $request->validated();
-
-        $danceGroup->update([
-            'name' => $validated['name'],
-            'description' => $validated['description'],
-            'city' => $validated['city'],
-            'address' => $validated['address'],
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:500',
+            'city' => 'required|string',
+            'address' => 'required|string',
+            'picture' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        return new DanceGroupResource($danceGroup);
-    }
+        if ($request->hasFile('picture')) {
 
+            // Izdzēš iepriekšējo attēlu
+            if ($danceGroup->picture) {
+                Storage::disk('public')->delete($danceGroup->picture);
+            }
+
+            // Saglabā jauno attēlu
+            $validated['picture'] = $request->file('picture')
+                ->store('dance-groups', 'public');
+        }
+
+        unset($validated['picture_url']);
+
+        $danceGroup->update($validated);
+
+        return response()->json($danceGroup);
+    }
     /**
      * Remove the specified resource from storage.
      */
@@ -247,7 +262,7 @@ class DanceGroupController extends Controller
                     $q->where('name', 'like', $queryText . '%')
                         ->orWhereHas('members', function ($memberQuery) use ($queryText) {
                             $memberQuery->where('role', 'leader')
-                                ->whereHas('appUser', function ($userQuery) use ($queryText) {
+                                ->whereHas('user', function ($userQuery) use ($queryText) {
                                     $userQuery->where('name', 'like', $queryText . '%')
                                         ->orWhere('surname', 'like', $queryText . '%');
                                 });
@@ -259,7 +274,7 @@ class DanceGroupController extends Controller
                 'members' => fn($q) => $q
                     ->where('status', 'approved')
                     ->where('role', 'leader')
-                    ->with('appUser')
+                    ->with('user')
             ])
             ->get();
 
@@ -268,7 +283,6 @@ class DanceGroupController extends Controller
 
     public function leaderGroups(){
 
-        /** @var \App\Models\AppUser $user */
         $user = Auth::user();
 
         $groups = $user->danceGroupMembers()

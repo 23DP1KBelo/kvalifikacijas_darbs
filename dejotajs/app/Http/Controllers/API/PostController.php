@@ -20,7 +20,7 @@ class PostController extends Controller
     public function index()
     {
         // atlasām tikai publiskos postus (private = 0)
-        $posts = Post::with('danceGroupMember.appUser', 'danceGroupMember.danceGroup')
+        $posts = Post::with('danceGroupMember.user', 'danceGroupMember.danceGroup')
             ->where('private', 0)
             ->orderByDesc('created_at')
             ->get();
@@ -43,14 +43,14 @@ class PostController extends Controller
         ], 403);
     }
 
-    $posts = Post::with('danceGroupMember.appUser', 'danceGroupMember.danceGroup')
+    $posts = Post::with('danceGroupMember.user', 'danceGroupMember.danceGroup')
         ->whereHas('danceGroupMember', function ($query) use ($danceGroupId) {
             $query->where('dance_group_id', $danceGroupId);
         })
         ->orderBy('id', 'desc')
         ->get();
         
-    $group = \App\Models\DanceGroup::with('members.appUser')
+    $group = \App\Models\DanceGroup::with('members.user')
         ->findOrFail($danceGroupId);
 
     return response()->json([
@@ -91,7 +91,7 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        $post->load('danceGroupMember.appUser', 'danceGroupMember.danceGRoup');
+        $post->load('danceGroupMember.user', 'danceGroupMember.danceGRoup');
         return new PostShowResource($post);
     }
 
@@ -107,7 +107,7 @@ class PostController extends Controller
             'description' => $validated['description'],
         ]);
 
-        return new PostResource($post->load('danceGroupMember.appUser', 'danceGroupMember.danceGroup'));
+        return new PostResource($post->load('danceGroupMember.user', 'danceGroupMember.danceGroup'));
     }
     /**
      * Remove the specified resource from storage.

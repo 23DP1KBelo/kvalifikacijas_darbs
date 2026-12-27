@@ -115,8 +115,8 @@ export default {
         name: '',
         location: '',
         description: '',
-        date_start: '',
-        date_end: '',
+        start_date: '',
+        end_date: '',
         dance_groups: []
       },
 
@@ -200,8 +200,8 @@ export default {
           return {
             id: e.id,
             title: e.name,
-            start: e.date_start,
-            end: e.date_end || e.date_start,
+            start: e.start_date,
+            end: e.end_date || e.start_date,
             backgroundColor: color,
             borderColor: color,
             extendedProps: {
@@ -290,8 +290,8 @@ export default {
         name: e.title,
         location: e.extendedProps.location || '',
         description: e.extendedProps.description || '',
-        date_start: this.formatForInput(e.start),
-        date_end: this.formatForInput(e.end),
+        start_date: this.formatForInput(e.start),
+        end_date: this.formatForInput(e.end),
         dance_groups: e.extendedProps.dance_groups || []
       }
 
@@ -320,8 +320,8 @@ export default {
       try {
         const payload = {
           ...this.editForm,
-          date_start: this.formatForDB(this.editForm.date_start),
-          date_end: this.formatForDB(this.editForm.date_end)
+          start_date: this.formatForDB(this.editForm.start_date),
+          end_date: this.formatForDB(this.editForm.end_date)
         }
 
         await axios.put(

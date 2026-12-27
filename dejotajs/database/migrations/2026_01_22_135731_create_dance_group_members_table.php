@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('dance_group_members', function (Blueprint $table) {
             $table->id();
             $table->enum('status', ['approved', 'declined', 'waiting'])->default('waiting');
-            $table->enum('role', ['dancer', 'leader'])->default('dancer');
-            $table->foreignId('user_id')->references('id')->on('app_users');
+            $table->enum('role', ['dancer', 'leader', 'candidate'])->default('dancer');
+            $table->foreignId('user_id')->references('id')->on('users');
             $table->foreignId('age_group_id')->nullable()->references('id')->on('age_groups');
             $table->foreignId('dance_group_id')->references('id')->on('dance_groups');
             $table->timestamps();

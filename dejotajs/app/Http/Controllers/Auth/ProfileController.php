@@ -10,7 +10,7 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        /** @var \App\Models\AppUser $user */
+        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         if (!$user) {

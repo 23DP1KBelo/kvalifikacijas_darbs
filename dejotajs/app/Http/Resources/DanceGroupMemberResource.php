@@ -20,11 +20,11 @@ class DanceGroupMemberResource extends JsonResource
             'role' => $this->role,
 
             'user' => [
-                'id' => $this->appUser->id,
-                'name' => $this->appUser->name,
-                'surname' => $this->appUser->surname,
-                'email' => $this->appUser->email,
-                'phone_number' => $this->appUser->phone_number,
+                'id' => $this->user->id,
+                'name' => $this->user->name,
+                'surname' => $this->user->surname,
+                'email' => $this->user->email,
+                'phone_number' => $this->user->phone_number,
             ],
 
             'dance_group' => [
